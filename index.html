@@ -348,7 +348,7 @@ textarea.field{min-height:110px;resize:none;line-height:1.5}
 'use strict';
 /* ================= data ================= */
 const KEY = 'himma.v1';
-const BUILD = '202612010622'; // matches version.txt; when they differ, a newer Himma is online
+const BUILD = '202612010625'; // matches version.txt; when they differ, a newer Himma is online
 const EX = {
   pushups: { name: 'Push-ups', kind: 'reps', muscles: 'Chest, shoulders, arms, core',
     tips: ['Hands a bit wider than your shoulders. Body in one straight line from head to heels.',
@@ -776,8 +776,8 @@ function renderPlan() {
 function showExercise(x) {
   const e = EX[x];
   if (x === 'back') {
-    return sheet(`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${BIG3.yt}?rel=0&playsinline=1&modestbranding=1" title="McGill Big 3 video"
-      allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+    return sheet(`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${BIG3.yt}?autoplay=1&mute=1&loop=1&playlist=${BIG3.yt}&rel=0&playsinline=1&modestbranding=1" title="McGill Big 3 video"
+      allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
       <div class="credit">Video · ${BIG3.by}</div>
       <div class="h2">Back care · Big 3</div>
       <p class="sm">For a lower back that aches from sitting. It builds core endurance with the spine kept neutral. About 5 minutes, before every session and after your walks. It should never hurt: if a move does, skip it.</p>
@@ -790,8 +790,8 @@ function showExercise(x) {
       <p class="sm">30 minutes on the days you don’t train. Easy pace, where you can still talk. It burns fat without tiring you for the next session.</p>
       <button class="pill ghost" id="ok">Got it</button>`, el => el.querySelector('#ok').onclick = closeSheet);
   }
-  sheet(`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${e.yt}?rel=0&playsinline=1&modestbranding=1" title="${e.name} video"
-      allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+  sheet(`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${e.yt}?autoplay=1&mute=1&loop=1&playlist=${e.yt}&rel=0&playsinline=1&modestbranding=1" title="${e.name} video"
+      allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <div class="credit">Video · ${e.by}</div>
     <div class="ex-head"><span class="sym">${fig(x, true)}</span><div><div class="h2">${e.name}</div><p class="sm" style="margin:2px 0 0">${e.muscles}</p></div></div>
     <div class="sub-h">How to</div><ol class="tips">${e.tips.map(t => `<li>${t}</li>`).join('')}</ol>
