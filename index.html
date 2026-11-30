@@ -216,6 +216,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .s-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0}
 .s-demo{height:96px;width:100%;display:flex;justify-content:center;margin-bottom:12px}
 .s-demo .fig{height:96px;width:auto;max-width:80%}
+.slider{width:100%;margin-bottom:12px}
+.slider .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:150px;overscroll-behavior-x:contain}
+.slider .track::-webkit-scrollbar{display:none}
+.slider .pane{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;align-items:center}
+.slider .pane .fig{height:110px;width:auto;max-width:86%}
+.slider .pane iframe{height:150px;aspect-ratio:16/9;max-width:100%;border:0;border-radius:16px;background:#000;pointer-events:none}
+.slider .sdots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:8px;height:14px}
+.slider .sdots i{width:6px;height:6px;border-radius:50%;background:var(--faint);transition:all .3s}
+.slider .sdots i.on{width:18px;border-radius:6px;background:var(--gold)}
+.slider .sdots span{font:400 10px var(--mono);letter-spacing:.12em;color:var(--faint);margin-left:6px;text-transform:uppercase}
 .s-name{font:500 28px/1.1 var(--sans);letter-spacing:-.01em}
 .s-set{font:400 12px var(--mono);color:var(--muted);margin-top:8px;letter-spacing:.14em}
 .s-hint{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:8px 16px;font-size:14px}
@@ -312,7 +322,7 @@ textarea.field{min-height:110px;resize:none;line-height:1.5}
 .fig.gold line.far{stroke:rgba(214,180,106,.4)}
 .fig.gold circle{fill:var(--gold)}
 .fig.gold .floor{stroke:var(--line)}
-@media (max-height:700px){.s-demo{display:none}.num{font-size:84px}.stage{height:120px}.stage .fig{height:110px}}
+@media (max-height:700px){.s-demo{display:none}.slider .track{height:110px}.slider .pane iframe{height:110px}.num{font-size:84px}.stage{height:120px}.stage .fig{height:110px}}
 </style>
 </head>
 <body>
@@ -345,30 +355,30 @@ const EX = {
            'Chest to a fist above the floor, then all the way up. Stop each set with 2–3 reps left in you.'],
     mistakes: ['Hips sagging or sticking up', 'Elbows flared out wide', 'Half reps that stop halfway down'],
     easier: 'Hands on a table or bed edge, or from your knees', harder: 'Feet on a chair (decline push-ups)',
-    yt: 'WDIpL0pjun0', by: 'NASM' },
+    yt: 'WDIpL0pjun0', by: 'NASM', clip: 'WDIpL0pjun0' },
   squats: { name: 'Squats', kind: 'reps', muscles: 'Thighs, glutes, core',
     tips: ['Feet shoulder-width apart, toes turned out a little.',
            'Take 3 seconds to go down: hips back and down, chest up.',
            'Knees follow your toes, heels stay down. Stand up strong.'],
     mistakes: ['Heels lifting off the floor', 'Knees falling inward', 'Rounding your back at the bottom'],
     easier: 'Sit down to a chair and stand back up', harder: 'Pause 2 seconds at the bottom, or jump at the top',
-    yt: 'ZLJBfYF_oO0', by: 'Born Fitness' },
+    yt: 'ZLJBfYF_oO0', by: 'Born Fitness', clip: 'ZLJBfYF_oO0' },
   plank: { name: 'Plank', kind: 'hold', muscles: 'Core, shoulders, glutes',
     tips: ['Elbows under your shoulders, forearms flat.',
            'One straight line. Squeeze your glutes and brace your abs.',
            'Breathe slowly. Stop when your hips start to drop.'],
     mistakes: ['Hips sagging toward the floor', 'Hips piked up high', 'Holding your breath'],
     easier: 'From your knees', harder: 'Lift one foot, or reach one arm forward',
-    yt: 'mwlp75MS6Rg', by: 'NASM' },
+    yt: 'mwlp75MS6Rg', by: 'NASM', clip: 'mwlp75MS6Rg' },
   walk: { name: 'Walk', kind: 'walk', muscles: 'Heart, legs, fat loss', tips: [], mistakes: [] },
   // Back care: the McGill Big 3, short holds with the spine kept neutral
-  curlup: { name: 'Curl-up', kind: 'warm', reps: 5, hold: 10, dose: '5 holds · 10 s each',
+  curlup: { name: 'Curl-up', kind: 'warm', reps: 5, hold: 10, clip: 'VnO7t1RQp9w', dose: '5 holds · 10 s each',
     tips: ['Lie on your back, one knee bent, the other leg straight.', 'Hands under your lower back to keep its natural curve.',
            'Lift your head and shoulders a little, hold and breathe. Not a sit-up.'] },
-  sideplank: { name: 'Side plank', kind: 'warm', reps: 6, hold: 10, dose: '3 holds each side · 10 s',
+  sideplank: { name: 'Side plank', kind: 'warm', reps: 6, hold: 10, clip: '44ND4bOB-T0', dose: '3 holds each side · 10 s',
     tips: ['On your side, elbow under your shoulder, knees bent.', 'Lift your hips into one line from head to knees.',
            'Hold and breathe, lower slowly. Switch sides every hold.'] },
-  birddog: { name: 'Bird dog', kind: 'warm', reps: 6, hold: 10, dose: '3 each side · hold 10 s',
+  birddog: { name: 'Bird dog', kind: 'warm', reps: 6, hold: 10, clip: 'ZdAHe9_HeEw', dose: '3 each side · hold 10 s',
     tips: ['Hands under shoulders, knees under hips, back flat.', 'Reach one arm forward and the opposite leg back.',
            'Hold, then bring them back down. Switch sides. Keep your hips level.'] },
 };
@@ -1039,7 +1049,7 @@ function drawSession() {
     $('#tips').onclick = () => showExercise(st.ex);
   } else {
     host.innerHTML = `<div class="screen">${top}
-      <div class="s-mid"><div class="s-demo">${fig(st.ex, true)}</div>
+      <div class="s-mid">${slider(st.ex)}
         <div class="s-name">${ex.name}</div><div class="s-set">SET ${st.set + 1} OF ${n}</div>
         <div class="s-hint">${hintTxt}</div>
         <div class="counter"><button class="step-btn" id="dn" aria-label="One less">${I.minus}</button>
@@ -1052,26 +1062,49 @@ function drawSession() {
     $('#dn').onclick = () => set(a.value - 1);
     $('#up').onclick = () => set(a.value + 1);
     $('#doneSet').onclick = () => finishSet(a.value);
+    wireSlider();
     $('#tips').onclick = () => showExercise(st.ex);
   }
   $('#quit').onclick = quitSession;
+}
+// figure on the left; swipe left for a real, silent, looping video
+let demoPane = 0; // remembered while the app is open
+function slider(x) {
+  if (!EX[x].clip) return `<div class="s-demo">${fig(x, true)}</div>`;
+  return `<div class="slider" data-clip="${EX[x].clip}"><div class="track"><div class="pane">${fig(x, true)}</div><div class="pane vid"></div></div>
+    <div class="sdots"><i class="on"></i><i></i><span>${demoPane ? '' : 'swipe for video'}</span></div></div>`;
+}
+function wireSlider() {
+  const sl = document.querySelector('#screen .slider'); if (!sl) return;
+  const tr = sl.querySelector('.track'), vid = sl.querySelector('.vid'), dots = sl.querySelectorAll('.sdots i');
+  const show = i => {
+    dots.forEach((d, j) => d.classList.toggle('on', j === i));
+    if (i === 1 && !vid.firstChild) {
+      const id = sl.dataset.clip;
+      vid.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3"
+        allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="Exercise video"></iframe>`;
+      const hint = sl.querySelector('.sdots span'); if (hint) hint.textContent = '';
+    } else if (i === 0 && vid.firstChild) vid.innerHTML = '';
+  };
+  let t;
+  tr.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { const i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== demoPane) { demoPane = i; } show(i); }, 120); });
+  sl.querySelector('.sdots').onclick = () => tr.scrollTo({ left: demoPane ? 0 : tr.clientWidth, behavior: 'smooth' });
+  if (demoPane === 1) { tr.scrollLeft = tr.clientWidth; show(1); }
 }
 // guided back care: used before each session, and on its own on walk days
 let warmTick;
 function drawWarm(st, onDone, onQuit) {
   clearInterval(warmTick); clearInterval(tick);
   const b = BACK[st.wstep], e = EX[b];
-  const left = st.holdEnd ? (st.holdEnd - Date.now()) / 1000 : 0;
-  const side = b === 'curlup' ? '' : ' · ' + (st.wrep % 2 ? 'right' : 'left') + ' side';
   $('#screen').innerHTML = `<div class="screen">
     <div class="s-top"><button class="icon-btn" id="quit" aria-label="Close">${I.x}</button>
       <span class="s-step">BACK CARE · ${st.wstep + 1} / ${BACK.length}</span><span style="width:40px"></span></div>
     <div class="segs">${BACK.map((_, i) => `<i class="${i < st.wstep ? 'd' : i === st.wstep ? 'c' : ''}"></i>`).join('')}</div>
-    <div class="s-mid"><div class="s-demo" style="height:110px">${fig(b, true)}</div>
+    <div class="s-mid">${slider(b)}
       <div class="s-name">${e.name}</div><div class="s-set">${e.dose.toUpperCase()}</div>
-      <div class="s-hint">Hold ${Math.min(st.wrep + 1, e.reps)} of ${e.reps}${e.reps > st.wrep ? side : ''}</div>
+      <div class="s-hint" id="wh"></div>
       <ol class="tips" style="text-align:left;margin-top:16px;max-width:340px">${e.tips.map(t => `<li>${t}</li>`).join('')}</ol></div>
-    <div class="two"><button class="pill ghost" id="hold">${st.holdEnd ? 'Hold… ' + Math.ceil(left) : 'Hold ' + e.hold + ' s'}</button>
+    <div class="two"><button class="pill ghost" id="hold"></button>
       <button class="pill" id="next">${st.wstep === BACK.length - 1 ? (st.standalone ? 'Finish' : 'Start session') : 'Next'}</button></div>
     <div class="links"><button class="link" id="skip">${st.standalone ? 'Close' : 'Skip back care'}</button></div></div>`;
   const next = () => {
@@ -1079,18 +1112,26 @@ function drawWarm(st, onDone, onQuit) {
     if (st.wstep < BACK.length - 1) { st.wstep++; st.wrep = 0; if (!st.standalone) save(); drawWarm(st, onDone, onQuit); }
     else onDone();
   };
-  if (st.holdEnd) {
+  const paint = () => {
+    const side = b === 'curlup' ? '' : ' · ' + (st.wrep % 2 ? 'right' : 'left') + ' side';
+    $('#wh').textContent = `Hold ${Math.min(st.wrep + 1, e.reps)} of ${e.reps}${side}`;
+    $('#hold').textContent = st.holdEnd ? 'Hold… ' + Math.max(1, Math.ceil((st.holdEnd - Date.now()) / 1000)) : 'Hold ' + e.hold + ' s';
+  };
+  const run = () => {
+    clearInterval(warmTick);
     warmTick = setInterval(() => {
-      const l = (st.holdEnd - Date.now()) / 1000;
-      const btn = document.getElementById('hold'); if (btn) btn.textContent = 'Hold… ' + Math.max(1, Math.ceil(l));
-      if (l <= 0) {
+      if (!document.getElementById('wh')) return clearInterval(warmTick);
+      if (st.holdEnd - Date.now() <= 0) {
         clearInterval(warmTick); st.holdEnd = null; st.wrep++; chime(false); buzz(150);
         if (!st.standalone) save();
-        if (st.wrep >= e.reps) next(); else drawWarm(st, onDone, onQuit);
+        if (st.wrep >= e.reps) return next();
       }
+      paint();
     }, 200);
-  }
-  $('#hold').onclick = () => { if (st.holdEnd) return; st.holdEnd = Date.now() + e.hold * 1000; buzz(40); if (!st.standalone) save(); drawWarm(st, onDone, onQuit); };
+  };
+  paint(); wireSlider();
+  if (st.holdEnd) run();
+  $('#hold').onclick = () => { if (st.holdEnd) return; st.holdEnd = Date.now() + e.hold * 1000; buzz(40); if (!st.standalone) save(); paint(); run(); };
   $('#next').onclick = next;
   $('#skip').onclick = () => { clearInterval(warmTick); st.holdEnd = null; if (st.standalone) return onQuit(); st.wstep = BACK.length - 1; onDone(); };
   $('#quit').onclick = () => { clearInterval(warmTick); onQuit(); };
