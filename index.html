@@ -274,6 +274,12 @@ textarea.field{min-height:110px;resize:none;line-height:1.5}
 .sheet .demo{height:160px;display:flex;justify-content:center;align-items:flex-end;margin:4px 0 10px;
   background:radial-gradient(60% 80% at 50% 70%,rgba(214,180,106,.12),transparent 70%);border-radius:18px}
 .sheet .demo .fig{height:140px;width:auto;max-width:92%}
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin:4px 0 14px;border:1px solid var(--line)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ex-head{display:flex;align-items:center;gap:12px}
+.ex-head .sym{width:64px;height:44px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;flex:none}
+.ex-head .sym .fig{width:58px;height:38px}
+.credit{font:400 11px var(--mono);color:var(--faint);letter-spacing:.06em;margin-top:-8px;margin-bottom:6px}
 .tips{margin:6px 0 0;padding:0;list-style:none;counter-reset:t}
 .tips li{counter-increment:t;display:flex;gap:12px;padding:10px 0;font-size:15px}
 .tips li::before{content:counter(t);flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;font:500 12px var(--mono)}
@@ -339,21 +345,21 @@ const EX = {
            'Lower until your chest is a fist above the floor, then push all the way up.'],
     mistakes: ['Hips sagging or sticking up', 'Elbows flared out wide', 'Half reps that stop halfway down'],
     easier: 'Hands on a table or bed edge, or from your knees', harder: 'Feet on a chair (decline push-ups)',
-    video: 'how to do a proper push up' },
+    yt: 'WDIpL0pjun0', by: 'NASM' },
   squats: { name: 'Squats', kind: 'reps', muscles: 'Thighs, glutes, core',
     tips: ['Feet shoulder-width apart, toes turned out a little.',
            'Take 3 seconds to go down: hips back and down, chest up.',
            'Knees follow your toes, heels stay down. Stand up strong.'],
     mistakes: ['Heels lifting off the floor', 'Knees falling inward', 'Rounding your back at the bottom'],
     easier: 'Sit down to a chair and stand back up', harder: 'Pause 2 seconds at the bottom, or jump at the top',
-    video: 'how to do a bodyweight squat proper form' },
+    yt: 'ZLJBfYF_oO0', by: 'Born Fitness' },
   plank: { name: 'Plank', kind: 'hold', muscles: 'Core, shoulders, glutes',
     tips: ['Elbows under your shoulders, forearms flat.',
            'One straight line. Squeeze your glutes and brace your abs.',
            'Breathe slowly. Stop when your hips start to drop.'],
     mistakes: ['Hips sagging toward the floor', 'Hips piked up high', 'Holding your breath'],
     easier: 'From your knees', harder: 'Lift one foot, or reach one arm forward',
-    video: 'how to do a forearm plank proper form' },
+    yt: 'mwlp75MS6Rg', by: 'NASM' },
   walk: { name: 'Walk', kind: 'walk', muscles: 'Heart, legs, fat loss', tips: [], mistakes: [] },
 };
 const ORDER = ['pushups', 'squats', 'plank'];
@@ -734,12 +740,14 @@ function showExercise(x) {
       <p class="sm">30 minutes on the days you don’t train. Easy pace, where you can still talk. It burns fat without tiring you for the next session.</p>
       <button class="pill ghost" id="ok">Got it</button>`, el => el.querySelector('#ok').onclick = closeSheet);
   }
-  sheet(`<div class="demo">${fig(x, true)}</div><div class="h2">${e.name}</div><p class="sm">${e.muscles}</p>
+  sheet(`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${e.yt}?rel=0&playsinline=1&modestbranding=1" title="${e.name} video"
+      allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+    <div class="credit">Video · ${e.by}</div>
+    <div class="ex-head"><span class="sym">${fig(x, true)}</span><div><div class="h2">${e.name}</div><p class="sm" style="margin:2px 0 0">${e.muscles}</p></div></div>
     <div class="sub-h">How to</div><ol class="tips">${e.tips.map(t => `<li>${t}</li>`).join('')}</ol>
     <div class="sub-h">Avoid</div><ul class="mist">${e.mistakes.map(t => `<li>${t}</li>`).join('')}</ul>
     <div class="sub-h">Easier · Harder</div><p class="sm" style="margin-top:6px">${e.easier}.<br>${e.harder}.</p>
-    <div class="two"><a class="pill ghost small" style="text-decoration:none" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.video)}" target="_blank" rel="noopener">${I.yt} Watch video</a>
-    <button class="pill small" id="ok">Got it</button></div>`, el => el.querySelector('#ok').onclick = closeSheet);
+    <button class="pill" id="ok">Got it</button>`, el => el.querySelector('#ok').onclick = closeSheet);
 }
 
 /* ================= progress ================= */
