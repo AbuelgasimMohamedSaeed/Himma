@@ -217,11 +217,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .s-demo{height:96px;width:100%;display:flex;justify-content:center;margin-bottom:12px}
 .s-demo .fig{height:96px;width:auto;max-width:80%}
 .slider{width:100%;margin-bottom:12px}
-.slider .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:150px;overscroll-behavior-x:contain}
+.slider{margin-left:-8px;margin-right:-8px;width:calc(100% + 16px)}
+.slider .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .slider .track::-webkit-scrollbar{display:none}
-.slider .pane{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;align-items:center}
-.slider .pane .fig{height:110px;width:auto;max-width:86%}
-.slider .pane iframe{height:150px;aspect-ratio:16/9;max-width:100%;border:0;border-radius:16px;background:#000;pointer-events:none}
+.slider .pane{flex:0 0 100%;aspect-ratio:16/9;scroll-snap-align:center;display:flex;justify-content:center;align-items:center}
+.slider .pane .fig{height:62%;width:auto;max-width:86%}
+.slider .pane iframe{width:100%;height:100%;border:0;border-radius:18px;background:#000;pointer-events:none}
+.slider .pane.vid{position:relative}
+.slider .vtap{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px}
+.slider .vtap span{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;opacity:0;transition:opacity .25s}
+.slider .vtap span svg{width:26px;height:26px}
+.slider .vtap.show span,.slider .vtap.paused span{opacity:1}
 .slider .sdots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:8px;height:14px}
 .slider .sdots i{width:6px;height:6px;border-radius:50%;background:var(--faint);transition:all .3s}
 .slider .sdots i.on{width:18px;border-radius:6px;background:var(--gold)}
@@ -322,7 +328,7 @@ textarea.field{min-height:110px;resize:none;line-height:1.5}
 .fig.gold line.far{stroke:rgba(214,180,106,.4)}
 .fig.gold circle{fill:var(--gold)}
 .fig.gold .floor{stroke:var(--line)}
-@media (max-height:700px){.s-demo{display:none}.slider .track{height:110px}.slider .pane iframe{height:110px}.num{font-size:84px}.stage{height:120px}.stage .fig{height:110px}}
+@media (max-height:700px){.s-demo{display:none}.slider .pane{aspect-ratio:2/1}.num{font-size:84px}.stage{height:120px}.stage .fig{height:110px}}
 </style>
 </head>
 <body>
@@ -348,7 +354,7 @@ textarea.field{min-height:110px;resize:none;line-height:1.5}
 'use strict';
 /* ================= data ================= */
 const KEY = 'himma.v1';
-const BUILD = '202612010625'; // matches version.txt; when they differ, a newer Himma is online
+const BUILD = '202612010630'; // matches version.txt; when they differ, a newer Himma is online
 const EX = {
   pushups: { name: 'Push-ups', kind: 'reps', muscles: 'Chest, shoulders, arms, core',
     tips: ['Hands a bit wider than your shoulders. Body in one straight line from head to heels.',
@@ -496,6 +502,7 @@ const I = {
   bars: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 18V11M12 18V6M19 18v-5"/></svg>',
   rest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
@@ -1082,8 +1089,20 @@ function wireSlider() {
     dots.forEach((d, j) => d.classList.toggle('on', j === i));
     if (i === 1 && !vid.firstChild) {
       const id = sl.dataset.clip;
-      vid.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3"
-        allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="Exercise video"></iframe>`;
+      vid.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}"
+        allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="Exercise video"></iframe>
+        <button class="vtap" aria-label="Pause or play"><span>${I.pause}</span></button>`;
+      // tap the video to pause, tap again to play
+      const tap = vid.querySelector('.vtap'), fr = vid.querySelector('iframe');
+      let paused = false, hideT;
+      tap.onclick = () => {
+        paused = !paused;
+        try { fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: paused ? 'pauseVideo' : 'playVideo', args: [] }), '*'); } catch (e) {}
+        tap.querySelector('span').innerHTML = paused ? I.play : I.pause;
+        tap.classList.toggle('paused', paused);
+        tap.classList.add('show'); clearTimeout(hideT); hideT = setTimeout(() => tap.classList.remove('show'), 700);
+        buzz(10);
+      };
       const hint = sl.querySelector('.sdots span'); if (hint) hint.textContent = '';
     } else if (i === 0 && vid.firstChild) vid.innerHTML = '';
   };
