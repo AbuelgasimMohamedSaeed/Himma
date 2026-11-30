@@ -348,6 +348,7 @@ textarea.field{min-height:110px;resize:none;line-height:1.5}
 'use strict';
 /* ================= data ================= */
 const KEY = 'himma.v1';
+const BUILD = '202612010618'; // matches version.txt; when they differ, a newer Himma is online
 const EX = {
   pushups: { name: 'Push-ups', kind: 'reps', muscles: 'Chest, shoulders, arms, core',
     tips: ['Hands a bit wider than your shoulders. Body in one straight line from head to heels.',
@@ -1294,8 +1295,16 @@ if (S.active && S.active.date !== today()) { S.active = null; save(); }
 render();
 if (!S.profile.onboarded) onboarding(0);
 else if (S.active) { awake(true); drawSession(); }
+// coming back to the app: if a newer version is online, load it (all progress is saved, so nothing is lost)
+function checkUpdate() {
+  fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
+    v = v.trim();
+    if (v && v !== BUILD && !$('#sheetHost').innerHTML) location.reload();
+  }).catch(() => {});
+}
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
+  checkUpdate();
   if (!S.profile.onboarded) return;
   if (S.active) { awake(true); drawSession(); }
   else if (S.walk && $('#screen').innerHTML) { awake(true); drawWalk(); }
