@@ -342,7 +342,7 @@ const EX = {
   pushups: { name: 'Push-ups', kind: 'reps', muscles: 'Chest, shoulders, arms, core',
     tips: ['Hands a bit wider than your shoulders. Body in one straight line from head to heels.',
            'Elbows in at about 45°. From above you look like an arrow, not a T.',
-           'Lower until your chest is a fist above the floor, then push all the way up.'],
+           'Chest to a fist above the floor, then all the way up. Stop each set with 2–3 reps left in you.'],
     mistakes: ['Hips sagging or sticking up', 'Elbows flared out wide', 'Half reps that stop halfway down'],
     easier: 'Hands on a table or bed edge, or from your knees', harder: 'Feet on a chair (decline push-ups)',
     yt: 'WDIpL0pjun0', by: 'NASM' },
@@ -361,14 +361,26 @@ const EX = {
     easier: 'From your knees', harder: 'Lift one foot, or reach one arm forward',
     yt: 'mwlp75MS6Rg', by: 'NASM' },
   walk: { name: 'Walk', kind: 'walk', muscles: 'Heart, legs, fat loss', tips: [], mistakes: [] },
+  // Back care: the McGill Big 3, short holds with the spine kept neutral
+  curlup: { name: 'Curl-up', kind: 'warm', reps: 5, hold: 10, dose: '5 holds · 10 s each',
+    tips: ['Lie on your back, one knee bent, the other leg straight.', 'Hands under your lower back to keep its natural curve.',
+           'Lift your head and shoulders a little, hold and breathe. Not a sit-up.'] },
+  sideplank: { name: 'Side plank', kind: 'warm', reps: 6, hold: 10, dose: '3 holds each side · 10 s',
+    tips: ['On your side, elbow under your shoulder, knees bent.', 'Lift your hips into one line from head to knees.',
+           'Hold and breathe, lower slowly. Switch sides every hold.'] },
+  birddog: { name: 'Bird dog', kind: 'warm', reps: 6, hold: 10, dose: '3 each side · hold 10 s',
+    tips: ['Hands under shoulders, knees under hips, back flat.', 'Reach one arm forward and the opposite leg back.',
+           'Hold, then bring them back down. Switch sides. Keep your hips level.'] },
 };
 const ORDER = ['pushups', 'squats', 'plank'];
+const BACK = ['curlup', 'sideplank', 'birddog'];
+const BIG3 = { yt: 'P8YiZO3OGjk', by: 'Brian Carroll, with Stuart McGill’s method' };
 const WALK_MIN = 30;
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const LEVELS = [
   { n: 1, name: 'Foundation', goals: [['pushups', 15, '15 push-ups in one set'], ['plank', 60, '60 s plank'], ['squats', 25, '25 slow squats in one set']] },
-  { n: 2, name: 'Build', preview: 'Rows under a table, lunges, side plank' },
+  { n: 2, name: 'Build', preview: 'Table rows for your back, lunges, full side plank' },
   { n: 3, name: 'Shape', preview: 'Pull-ups, dips, harder progressions' },
 ];
 const JOURNEY = [
@@ -499,6 +511,18 @@ const FIG = {
     segs: [['head'], ['sh', 'hip'], ['hip', 'kn'], ['kn', 'an'], ['an', 'toe'], ['sh', 'el'], ['el', 'ha']],
     A: { head: [48, 77], sh: [62, 80], hip: [115, 91], kn: [142, 96.6], an: [168, 102], toe: [172, 104], el: [62, 104], ha: [84, 104] },
     B: { head: [48, 76], sh: [62, 79], hip: [115, 89], kn: [142, 95.6], an: [168, 102], toe: [172, 104], el: [62, 104], ha: [84, 104] } },
+  curlup: { vb: [22, 74, 156, 38], floor: 107, period: 3000,
+    segs: [['skn', 'san', 'far'], ['hip', 'skn', 'far'], ['head'], ['sh', 'hip'], ['hip', 'kn'], ['kn', 'an'], ['sh', 'el'], ['el', 'ha']],
+    A: { head: [40, 97], sh: [54, 99], hip: [110, 101], kn: [140, 101], an: [168, 101], skn: [132, 80], san: [152, 101], el: [70, 103], ha: [96, 103] },
+    B: { head: [44, 88], sh: [57, 93], hip: [110, 101], kn: [140, 101], an: [168, 101], skn: [132, 80], san: [152, 101], el: [72, 101], ha: [96, 103] } },
+  sideplank: { vb: [32, 62, 128, 48], floor: 107, period: 3200,
+    segs: [['kn', 'an', 'far'], ['sh', 'tel', 'far'], ['tel', 'tha', 'far'], ['head'], ['sh', 'el'], ['el', 'fa'], ['sh', 'hip'], ['hip', 'kn']],
+    A: { head: [50, 75], sh: [62, 81], el: [62, 104], fa: [84, 104], hip: [104, 100], kn: [142, 104], an: [122, 90], tel: [78, 88], tha: [98, 98] },
+    B: { head: [50, 74], sh: [62, 80], el: [62, 104], fa: [84, 104], hip: [104, 92], kn: [142, 104], an: [122, 90], tel: [78, 82], tha: [98, 90] } },
+  birddog: { vb: [10, 54, 172, 56], floor: 107, period: 3400,
+    segs: [['sh', 'sel', 'far'], ['sel', 'sha', 'far'], ['hip', 'skn', 'far'], ['skn', 'san', 'far'], ['head'], ['sh', 'hip'], ['sh', 'el'], ['el', 'ha'], ['hip', 'kn'], ['kn', 'an']],
+    A: { head: [48, 66], sh: [62, 72], hip: [118, 74], sel: [61, 88], sha: [60, 104], skn: [118, 104], san: [150, 104], el: [61, 88], ha: [60, 104], kn: [118, 104], an: [150, 104] },
+    B: { head: [48, 66], sh: [62, 72], hip: [118, 74], sel: [61, 88], sha: [60, 104], skn: [118, 104], san: [150, 104], el: [42, 71], ha: [22, 70], kn: [144, 74], an: [170, 73] } },
   walk: { vb: [52, 0, 96, 118], floor: 113, period: 1100,
     segs: [['sh', 'el2', 'far'], ['el2', 'ha2', 'far'], ['hip', 'kn2', 'far'], ['kn2', 'an2', 'far'], ['an2', 'toe2', 'far'],
            ['head'], ['sh', 'hip'], ['hip', 'kn1'], ['kn1', 'an1'], ['an1', 'toe1'], ['sh', 'el1'], ['el1', 'ha1']],
@@ -553,7 +577,7 @@ function hint(ex, setIdx) {
   const last = lastSets(ex);
   const prev = last ? last[Math.min(setIdx, last.length - 1)] : null;
   const g = goal(ex, setIdx);
-  if (ex === 'pushups') return prev == null ? 'As many clean ones as you can' : `Last time ${prev} · go for ${g}`;
+  if (ex === 'pushups') return prev == null ? 'Clean reps, stop with 2–3 left in you' : `Last time ${prev} · go for ${g}`;
   if (ex === 'squats') return (prev == null ? '' : `Last time ${prev} · `) + 'slow, 3 seconds down';
   return prev == null ? 'Hold for 40 seconds' : `Last time ${prev}s · go for ${g}s`;
 }
@@ -645,11 +669,12 @@ function renderToday() {
   }
 
   const sessionNo = S.log.filter(e => e.type === 'train').length + 1;
+  const backRow = `<div class="ex-row"><span class="thumb">${fig('birddog')}</span><span class="n">Back care · Big 3</span><span class="v"><b>5</b> min</span></div>`;
   const plan = ORDER.map(x => `<div class="ex-row"><span class="thumb">${fig(x)}</span><span class="n">${EX[x].name}</span>
     <span class="v">3 × <b>${x === 'plank' ? goal(x, 0) + 's' : goal(x, 0)}</b></span></div>`).join('');
   const sessionCard = (title, btn) => `<div class="card hero-card"><div class="stage">${fig('pushups', true)}</div>
     <div class="hero-body"><span class="label gold">${title}</span><div class="h2">Foundation · Session ${sessionNo}</div>
-    <div class="meta">3 exercises · about 20 minutes</div><div class="ex-rows">${plan}</div>
+    <div class="meta">Back care + 3 exercises · about 25 minutes</div><div class="ex-rows">${backRow}${plan}</div>
     <button class="pill" id="go">${I.play} ${btn}</button></div></div>`;
 
   let main;
@@ -688,6 +713,7 @@ function walkCard() {
     <div class="hero-body"><span class="label gold">Walk day</span><div class="h2">30-minute walk</div>
     <div class="meta">Easy pace, where you can still talk</div>
     <button class="pill" id="walk">${I.play} ${S.walk ? 'Back to walk' : 'Start walk'}</button>
+    <button class="pill ghost small" style="margin-top:10px" id="backCare">Then back care · 5 min</button>
     <div class="links"><button class="link" id="walkDone">Already walked</button><button class="link" id="restDay">Rest today</button><button class="link" id="trainAnyway">Train instead</button></div></div></div>`;
 }
 function wireToday(k) {
@@ -695,6 +721,7 @@ function wireToday(k) {
   on('go', startSession);
   on('trainAnyway', startSession);
   on('walk', openWalk);
+  on('backCare', backCareAlone);
   on('walkInstead', () => { $('#view').querySelector('.hero-card').outerHTML = walkCard(); wireToday(k); });
   on('walkDone', () => { addEntry({ type: 'walk', mins: WALK_MIN }); toast('Walk saved'); });
   on('restDay', () => addEntry({ type: 'rest' }));
@@ -718,8 +745,10 @@ function renderPlan() {
     return `<div class="stage-row ${st}"><span class="pin"></span><div><div class="w">Month ${j.from}–${j.to}${st === 'now' ? ' · you are here' : ''}</div>
       <div class="t">${j.t}</div><div class="d">${j.d}</div></div></div>`;
   }).join('');
-  const exs = ORDER.concat('walk').map(x => `<button class="ex-card" data-ex="${x}"><span class="thumb">${fig(x)}</span>
-    <span><div class="t">${EX[x].name}</div><div class="d">${EX[x].muscles}</div></span><span class="chev">${I.chev}</span></button>`).join('');
+  const exs = ['back'].concat(ORDER, 'walk').map(x => x === 'back' ? `<button class="ex-card" data-ex="back"><span class="thumb">${fig('birddog')}</span>
+    <span><div class="t">Back care · Big 3</div><div class="d">Lower back, core · every day</div></span><span class="chev">${I.chev}</span></button>` : `<button class="ex-card" data-ex="${x}"><span class="thumb">${fig(x)}</span>
+    <span><div class="t">${EX[x].name}</div><div class="d">${EX[x].muscles}</div></span><span class="chev">${I.chev}</span></button>`).join('')
+    + `<div class="ex-card" style="opacity:.5"><span class="thumb">${fig('plank')}</span><span><div class="t">Table rows</div><div class="d">Back · unlocks at Level 2</div></span></div>`;
 
   $('#view').innerHTML = `<div class="page">
     <div style="margin-top:22px"><div class="eyebrow">Month ${mo} · Week ${weekNo(now)}</div><div class="h1">Your plan</div></div>
@@ -735,6 +764,16 @@ function renderPlan() {
 }
 function showExercise(x) {
   const e = EX[x];
+  if (x === 'back') {
+    return sheet(`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${BIG3.yt}?rel=0&playsinline=1&modestbranding=1" title="McGill Big 3 video"
+      allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+      <div class="credit">Video · ${BIG3.by}</div>
+      <div class="h2">Back care · Big 3</div>
+      <p class="sm">For a lower back that aches from sitting. It builds core endurance with the spine kept neutral. About 5 minutes, before every session and after your walks. It should never hurt: if a move does, skip it.</p>
+      ${BACK.map(b => `<div class="ex-row"><span class="thumb">${fig(b)}</span><span class="n">${EX[b].name}</span><span class="v">${EX[b].dose}</span></div>`).join('')}
+      <p class="sm" style="margin-top:14px">See a doctor if the pain goes down your leg, or comes with numbness or weakness.</p>
+      <button class="pill" id="ok">Got it</button>`, el => el.querySelector('#ok').onclick = closeSheet);
+  }
   if (x === 'walk') {
     return sheet(`<div class="demo">${fig('walk', true)}</div><div class="h2">Walk</div>
       <p class="sm">30 minutes on the days you don’t train. Easy pace, where you can still talk. It burns fat without tiring you for the next session.</p>
@@ -922,12 +961,12 @@ function startSession() {
   if (S.active && S.active.date === today()) { awake(true); return drawSession(); }
   sheet(`<div class="h2">How do you feel today?</div><p class="sm">Be honest. Every answer is a good answer.</p>
     <div class="feel">
-      <button data-f="strong"><span class="e">${I.bolt}</span><span><div class="t">Strong</div><div class="d">Full session. Push the last set.</div></span></button>
+      <button data-f="strong"><span class="e">${I.bolt}</span><span><div class="t">Strong</div><div class="d">Full session. Push the last set hard.</div></span></button>
       <button data-f="normal"><span class="e">${I.sun}</span><span><div class="t">Normal</div><div class="d">Full session, 3 sets each.</div></span></button>
       <button data-f="low"><span class="e">${I.low}</span><span><div class="t">Tired or lazy</div><div class="d">5-minute minimum: 1 set each. Keep the chain.</div></span></button>
     </div>`, el => el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
       const feel = b.dataset.f;
-      S.active = { date: today(), feel, sets: feel === 'low' ? 1 : 3, step: 0, phase: 'set', results: { pushups: [], squats: [], plank: [] },
+      S.active = { date: today(), feel, sets: feel === 'low' ? 1 : 3, step: 0, phase: 'warm', wstep: 0, wrep: 0, results: { pushups: [], squats: [], plank: [] },
         value: goal(ORDER[0], 0), started: Date.now() };
       save(); closeSheet(); awake(true); drawSession();
       if (feel === 'low') toast('Showing up on a bad day counts double');
@@ -949,11 +988,12 @@ function drawSession() {
   const a = S.active, host = $('#screen');
   if (!a) { host.innerHTML = ''; awake(false); render(); return; }
   if (a.phase === 'finish') return drawFinish();
+  if (a.phase === 'warm') return drawWarm(a, () => { a.phase = 'set'; a.holdEnd = null; save(); drawSession(); }, quitSession);
   const ST = steps(a), st = ST[a.step], ex = EX[st.ex], n = a.sets || 3;
   const lastSet = st.set === n - 1 && n > 1;
   const top = `<div class="s-top"><button class="icon-btn" id="quit" aria-label="Close">${I.x}</button>
     <span class="s-step">${a.step + 1} / ${ST.length}</span><span style="width:40px"></span></div>${segs(a)}`;
-  const hintTxt = lastSet && a.feel === 'strong' ? 'Last set. Go until your form breaks.' : lastSet ? 'Last set. This is the one that changes you.' : hint(st.ex, st.set);
+  const hintTxt = lastSet && a.feel === 'strong' ? 'Last set. Push hard, stop 2 reps short.' : lastSet ? 'Last set. Strong reps, 2–3 left in you.' : hint(st.ex, st.set);
 
   if (a.phase === 'rest') {
     const total = a.restLen || S.settings.rest;
@@ -1005,7 +1045,7 @@ function drawSession() {
         <div class="counter"><button class="step-btn" id="dn" aria-label="One less">${I.minus}</button>
           <div class="num" id="num">${a.value}</div>
           <button class="step-btn" id="up" aria-label="One more">${I.plus}</button></div>
-        <div class="unit">REPS DONE</div>
+        <div class="unit">REPS DONE · STOP 2–3 BEFORE YOUR LIMIT</div>
         <button class="howto" id="tips">${I.info} How to do it</button></div>
       <button class="pill" id="doneSet">${I.check} Done set</button></div>`;
     const set = v => { a.value = Math.max(0, Math.min(300, v)); $('#num').textContent = a.value; save(); buzz(10); };
@@ -1015,6 +1055,51 @@ function drawSession() {
     $('#tips').onclick = () => showExercise(st.ex);
   }
   $('#quit').onclick = quitSession;
+}
+// guided back care: used before each session, and on its own on walk days
+let warmTick;
+function drawWarm(st, onDone, onQuit) {
+  clearInterval(warmTick); clearInterval(tick);
+  const b = BACK[st.wstep], e = EX[b];
+  const left = st.holdEnd ? (st.holdEnd - Date.now()) / 1000 : 0;
+  const side = b === 'curlup' ? '' : ' · ' + (st.wrep % 2 ? 'right' : 'left') + ' side';
+  $('#screen').innerHTML = `<div class="screen">
+    <div class="s-top"><button class="icon-btn" id="quit" aria-label="Close">${I.x}</button>
+      <span class="s-step">BACK CARE · ${st.wstep + 1} / ${BACK.length}</span><span style="width:40px"></span></div>
+    <div class="segs">${BACK.map((_, i) => `<i class="${i < st.wstep ? 'd' : i === st.wstep ? 'c' : ''}"></i>`).join('')}</div>
+    <div class="s-mid"><div class="s-demo" style="height:110px">${fig(b, true)}</div>
+      <div class="s-name">${e.name}</div><div class="s-set">${e.dose.toUpperCase()}</div>
+      <div class="s-hint">Hold ${Math.min(st.wrep + 1, e.reps)} of ${e.reps}${e.reps > st.wrep ? side : ''}</div>
+      <ol class="tips" style="text-align:left;margin-top:16px;max-width:340px">${e.tips.map(t => `<li>${t}</li>`).join('')}</ol></div>
+    <div class="two"><button class="pill ghost" id="hold">${st.holdEnd ? 'Hold… ' + Math.ceil(left) : 'Hold ' + e.hold + ' s'}</button>
+      <button class="pill" id="next">${st.wstep === BACK.length - 1 ? (st.standalone ? 'Finish' : 'Start session') : 'Next'}</button></div>
+    <div class="links"><button class="link" id="skip">${st.standalone ? 'Close' : 'Skip back care'}</button></div></div>`;
+  const next = () => {
+    clearInterval(warmTick); st.holdEnd = null;
+    if (st.wstep < BACK.length - 1) { st.wstep++; st.wrep = 0; if (!st.standalone) save(); drawWarm(st, onDone, onQuit); }
+    else onDone();
+  };
+  if (st.holdEnd) {
+    warmTick = setInterval(() => {
+      const l = (st.holdEnd - Date.now()) / 1000;
+      const btn = document.getElementById('hold'); if (btn) btn.textContent = 'Hold… ' + Math.max(1, Math.ceil(l));
+      if (l <= 0) {
+        clearInterval(warmTick); st.holdEnd = null; st.wrep++; chime(false); buzz(150);
+        if (!st.standalone) save();
+        if (st.wrep >= e.reps) next(); else drawWarm(st, onDone, onQuit);
+      }
+    }, 200);
+  }
+  $('#hold').onclick = () => { if (st.holdEnd) return; st.holdEnd = Date.now() + e.hold * 1000; buzz(40); if (!st.standalone) save(); drawWarm(st, onDone, onQuit); };
+  $('#next').onclick = next;
+  $('#skip').onclick = () => { clearInterval(warmTick); st.holdEnd = null; if (st.standalone) return onQuit(); st.wstep = BACK.length - 1; onDone(); };
+  $('#quit').onclick = () => { clearInterval(warmTick); onQuit(); };
+}
+function backCareAlone() {
+  const st = { wstep: 0, wrep: 0, standalone: true };
+  const close = () => { clearInterval(warmTick); awake(false); $('#screen').innerHTML = ''; render(); };
+  awake(true);
+  drawWarm(st, () => { close(); toast('Back care done'); }, close);
 }
 function finishSet(v) {
   const a = S.active, ST = steps(a), st = ST[a.step];
@@ -1033,6 +1118,7 @@ function endRest() {
 }
 function quitSession() {
   const a = S.active;
+  if (a.phase === 'warm') { clearInterval(warmTick); a.holdEnd = null; save(); }
   const any = ORDER.some(x => a.results[x].length);
   const why = S.profile.why ? `<div class="quote"><small>You wrote</small>${esc(S.profile.why)}</div>` : '';
   sheet(`<div class="h2">Stop now?</div><p class="sm">${any ? 'You can save what you did, or finish strong.' : 'Nothing is saved yet.'}</p>${why}
@@ -1178,7 +1264,7 @@ window.himmaBack = () => { // the Android back button
   if ($('#sheetHost').innerHTML) { closeSheet(); return true; }
   if (!S.profile.onboarded) return false;
   if (S.active) { quitSession(); return true; }
-  if ($('#screen').innerHTML) { clearInterval(tick); awake(false); $('#screen').innerHTML = ''; render(); return true; }
+  if ($('#screen').innerHTML) { clearInterval(tick); clearInterval(warmTick); awake(false); $('#screen').innerHTML = ''; render(); return true; }
   if (tab !== 'today') { tab = 'today'; render(); return true; }
   return false;
 };
